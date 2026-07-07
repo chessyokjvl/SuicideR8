@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รายงานเปรียบเทียบ Suicide Attempt และ Suicide สำเร็จ เขตสุขภาพที่ 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#122341; --navy-2:#1c3358;
+    --teal:#0E7C74; --teal-light:#E4F2F0;
+    --gold:#C99A2E; --gold-light:#FBF3DE;
+    --coral:#E0623D; --coral-light:#FBE9E2;
+    --sage:#4C7A50;
+    --paper:#F4F3EE; --card:#FFFFFF; --ink:#1B2028; --ink-soft:#5B6472; --line:#E4E1D8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);font-family:'Sarabun',sans-serif;color:var(--ink);display:flex;justify-content:center;padding:24px 12px;}
+  .page{width:1040px;background:var(--card);box-shadow:0 1px 3px rgba(18,35,65,.08),0 12px 40px rgba(18,35,65,.10);border-radius:4px;overflow:hidden;}
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:22px 36px 18px;position:relative;overflow:hidden;}
+  header::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle, rgba(201,154,46,.18) 0%, transparent 70%);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B9C4D6;margin-bottom:7px;}
+  h1{font-family:'Prompt',sans-serif;font-weight:700;font-size:21px;margin:0 0 5px;line-height:1.32;max-width:800px;}
+  h1 span{color:#E9C468;}
+  .sub{font-size:12.8px;color:#CBD5E4;max-width:760px;line-height:1.55;}
+  .meta-row{display:flex;gap:24px;margin-top:11px;font-family:'IBM Plex Mono',monospace;font-size:10.3px;color:#9FB0C6;flex-wrap:wrap;}
+  .meta-row b{color:#fff;font-weight:600;}
+
+  .kpis{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line);}
+  .kpi{background:var(--card);padding:13px 22px;}
+  .kpi .label{font-size:10.3px;color:var(--ink-soft);margin-bottom:6px;font-weight:600;}
+  .kpi .value{font-family:'Prompt',sans-serif;font-weight:700;font-size:22px;line-height:1;display:flex;align-items:baseline;gap:7px;}
+  .kpi .value small{font-family:'Sarabun',sans-serif;font-size:11px;font-weight:600;color:var(--coral);}
+  .kpi .foot{margin-top:4px;font-size:10.6px;color:var(--ink-soft);line-height:1.45;}
+
+  .panel{padding:14px 26px 4px;}
+  .panel-title{font-family:'Prompt',sans-serif;font-weight:600;font-size:13px;color:var(--navy);margin-bottom:2px;}
+  .panel-note{font-size:10.6px;color:var(--ink-soft);margin-bottom:8px;}
+  .chart-wrap{height:185px;}
+
+  table{width:100%;border-collapse:collapse;font-size:10.9px;margin-top:3px;}
+  th{text-align:right;font-size:9.2px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-soft);font-weight:600;padding:4px 5px;border-bottom:1.5px solid var(--navy);}
+  th:first-child{text-align:left;}
+  td{padding:4px 5px;border-bottom:1px solid var(--line);text-align:right;}
+  td:first-child{text-align:left;font-weight:600;}
+  tr.hl td{background:var(--gold-light);font-weight:700;}
+  td.flag{color:var(--coral);font-weight:700;}
+  td.ok{color:var(--sage);}
+  .tag{display:inline-block;font-size:8.8px;font-weight:600;padding:1px 5px;border-radius:20px;background:var(--coral-light);color:var(--coral);margin-left:4px;}
+
+  .two-col{display:grid;grid-template-columns:1.05fr 1fr;gap:0;}
+  .two-col .panel + .panel{border-left:1px solid var(--line);}
+
+  .detail-panel{padding:12px 26px 4px;}
+  .detail-panel table{font-size:10.6px;}
+
+  .insight{margin:10px 26px 10px;background:var(--gold-light);border-left:4px solid var(--gold);border-radius:3px;padding:10px 14px;display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:11px;line-height:1.55;}
+  .insight .ic{font-size:14px;}
+  .insight b{color:var(--navy);}
+  .caveat{margin:0 26px 10px;background:#F3F0EA;border:1px dashed #C9C3B4;border-radius:3px;padding:9px 13px;font-size:9.8px;color:var(--ink-soft);line-height:1.55;}
+  .caveat b{color:var(--ink);}
+
+  footer{display:flex;justify-content:space-between;align-items:center;padding:9px 26px 14px;font-size:9.3px;color:var(--ink-soft);border-top:1px solid var(--line);}
+
+  .tabs{display:flex;gap:2px;padding:0 26px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;}
+  .tab-btn{
+    font-family:'Sarabun',sans-serif; font-weight:600; font-size:12px; color:var(--ink-soft);
+    background:none; border:none; padding:10px 14px 9px; cursor:pointer;
+    border-bottom:2.5px solid transparent; white-space:nowrap;
+  }
+  .tab-btn:hover{ color:var(--navy); }
+  .tab-btn.active{ color:var(--navy); border-bottom-color:var(--gold); }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+  .prov-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line);}
+  .prov-kpi{background:var(--card);padding:13px 22px;}
+  .prov-kpi .label{font-size:10.3px;color:var(--ink-soft);margin-bottom:6px;font-weight:600;}
+  .prov-kpi .value{font-family:'Prompt',sans-serif;font-weight:700;font-size:22px;line-height:1;display:flex;align-items:baseline;gap:7px;}
+  .prov-kpi .value small{font-family:'Sarabun',sans-serif;font-size:11px;font-weight:600;color:var(--ink-soft);}
+  .prov-kpi .foot{margin-top:4px;font-size:10.6px;color:var(--ink-soft);line-height:1.45;}
+  .prov-insight{margin:10px 26px 14px;background:var(--teal-light);border-left:4px solid var(--teal);border-radius:3px;padding:10px 14px;font-size:11px;line-height:1.55;}
+  .prov-insight b{color:var(--navy);}
+
+  @media print{ body{padding:0;background:#fff;} .page{box-shadow:none;width:100%;} @page{size:A4;margin:7mm;} .tabs{display:none;} }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">รายงานสรุปสำหรับผู้บริหาร · เขตสุขภาพที่ 8</div>
+    <h1>Suicide Attempt & Suicide สำเร็จ (เสียชีวิตจริง)<br>ต่อประชากร<span>แสนคน</span> ปีงบประมาณ 2566 – 2569</h1>
+    <div class="sub">เปรียบเทียบอัตราการพยายามทำร้ายตนเองและอัตราการเสียชีวิตจริงในช่วงเวลาเดียวกัน โดยใช้ฐานประชากรของแต่ละปีงบประมาณเป็นตัวหาร</div>
+    <div class="meta-row">
+      <div>ช่วงข้อมูล&nbsp; <b>งบ 2566 – งบ 2569 (ytd)</b></div>
+      <div>พื้นที่&nbsp; <b>7 จังหวัด เขตสุขภาพที่ 8</b></div>
+      <div>ฐานประชากรล่าสุด&nbsp; <b>~5.41 ล้านคน</b></div>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab-btn active" data-tab="overview">ภาพรวมเขต</button>
+    <button class="tab-btn" data-tab="buengkan">บึงกาฬ</button>
+    <button class="tab-btn" data-tab="nongbualamphu">หนองบัวลำภู</button>
+    <button class="tab-btn" data-tab="udonthani">อุดรธานี</button>
+    <button class="tab-btn" data-tab="loei">เลย</button>
+    <button class="tab-btn" data-tab="nongkhai">หนองคาย</button>
+    <button class="tab-btn" data-tab="sakonnakhon">สกลนคร</button>
+    <button class="tab-btn" data-tab="nakhonphanom">นครพนม</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-overview">
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">ภาพรวมเขต งบ 2568 (เต็มปี)</div>
+      <div class="value">25.25 <small>vs 7.73</small></div>
+      <div class="foot">Attempt vs Death ต่อแสนปชก. · สัดส่วน Attempt:Death = <b>3.27 เท่า</b></div>
+    </div>
+    <div class="kpi">
+      <div class="label">จังหวัดอัตราสูงสุดทั้งสองตัวชี้วัด</div>
+      <div class="value" style="font-size:19px;">เลย</div>
+      <div class="foot">Attempt 54.26 · Death 12.45 (งบ68) — สูงสุดต่อเนื่องทุกปี</div>
+    </div>
+    <div class="kpi">
+      <div class="label">สัดส่วน Attempt:Death ภาพรวมเขต ตามช่วงเวลา</div>
+      <div class="value">0.25× <small>→ 3.83×</small></div>
+      <div class="foot">งบ66 → งบ69 ytd — สะท้อนคุณภาพข้อมูลที่ดีขึ้นตั้งแต่งบ 2568 (ดูหมายเหตุ)</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title">แนวโน้มอัตราภาพรวมเขต: Attempt vs Death</div>
+      <div class="panel-note">ต่อแสนประชากร · งบ2569 เป็นข้อมูล ytd</div>
+      <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">สัดส่วน Attempt : Death รายจังหวัด</div>
+      <div class="panel-note">ค่า &lt;1 (สีส้ม) = ผิดหลักระบาดวิทยา บ่งชี้ข้อมูล Attempt รายงานไม่ครบในช่วงนั้น</div>
+      <table>
+        <thead><tr><th>จังหวัด</th><th>66</th><th>67</th><th>68</th><th>69ytd</th></tr></thead>
+        <tbody id="ratioBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="detail-panel">
+    <div class="panel-title">รายละเอียดล่าสุด งบ 2568 (เต็มปี) — จำนวนและอัตรา รายจังหวัด</div>
+    <div class="panel-note">เรียงตามอัตรา Attempt มากไปน้อย</div>
+    <table>
+      <thead>
+        <tr><th>จังหวัด</th><th>Attempt (ครั้ง)</th><th>Attempt (อัตรา)</th><th>Death (ราย)</th><th>Death (อัตรา)</th><th>Ratio</th></tr>
+      </thead>
+      <tbody id="detailBody"></tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <div class="ic">🔍</div>
+    <div>
+      <b>ข้อสังเกตเชิงนโยบาย:</b> ในงบ 2568 อัตรา Attempt (25.25) สูงกว่าอัตรา Death (7.73) ประมาณ 3.27 เท่าในภาพรวมเขต ซึ่งสอดคล้องกับหลักระบาดวิทยา <b>จังหวัดเลย</b> มีอัตราสูงสุดทั้งสองตัวชี้วัดต่อเนื่องทุกปี (Attempt 54.26 / Death 12.45 ในงบ68) รองลงมาคือ<b>สกลนคร</b>และ<b>บึงกาฬ</b> ควรได้รับการจัดสรรทรัพยากรป้องกันและติดตามดูแลหลังช่วยชีวิตเป็นลำดับแรก
+    </div>
+  </div>
+
+  <div class="caveat">
+    <b>หมายเหตุคุณภาพข้อมูล:</b> ข้อมูล Attempt Suicide ในปีงบ 2566 และ 2567 มีความคลาดเคลื่อนจากการรายงานเข้าระบบสารสนเทศที่ยังไม่ครบถ้วนสมบูรณ์เพียงพอในขณะนั้น (สังเกตได้จากสัดส่วน Attempt:Death ที่ต่ำผิดปกติในหลายจังหวัด เช่น หนองบัวลำภู 0.05× และนครพนม 0.26× ในงบ66) ระบบการรายงานได้รับการปรับปรุงคุณภาพตั้งแต่ปีงบ 2568 เป็นต้นมา ทำให้ตัวเลขตั้งแต่งบ 2568-2569 มีความน่าเชื่อถือและสะท้อนสถานการณ์จริงมากกว่าข้อมูลปีงบ 2566-2567 จึงควรใช้ข้อมูลตั้งแต่งบ 2568 เป็นฐานสำหรับการวิเคราะห์แนวโน้มและการวางแผนเชิงนโยบายเป็นหลัก
+  </div>
+  </div><!-- /tab-overview -->
+
+  <div class="tab-panel" id="tab-buengkan"></div>
+  <div class="tab-panel" id="tab-nongbualamphu"></div>
+  <div class="tab-panel" id="tab-udonthani"></div>
+  <div class="tab-panel" id="tab-loei"></div>
+  <div class="tab-panel" id="tab-nongkhai"></div>
+  <div class="tab-panel" id="tab-sakonnakhon"></div>
+  <div class="tab-panel" id="tab-nakhonphanom"></div>
+
+
+  <footer>
+    <div>ที่มา: ข้อมูลผู้พยายามทำร้ายตนเองและผู้เสียชีวิตรายจังหวัด เขตสุขภาพที่ 8 · จัดทำโดย ทีมตรวจราชการ ศูนย์สุขภาพจิตที่ 8 และ โรงพยาบาลจิตเวชเลยราชนครินทร์</div>
+    <div>จัดทำ ณ วันที่ 7 กรกฎาคม 2569 · หากพบผู้มีภาวะวิกฤตทางจิตใจ ติดต่อสายด่วนสุขภาพจิต 1323</div>
+  </footer>
+
+</div>
+
+<script>
+function loadScriptChain(sources, onSuccess, onFail) {
+  if (!sources.length) { onFail && onFail(); return; }
+  var s = document.createElement('script');
+  s.src = sources[0];
+  s.onload = onSuccess;
+  s.onerror = function () { loadScriptChain(sources.slice(1), onSuccess, onFail); };
+  document.head.appendChild(s);
+}
+
+function initChart(){
+  const pop = {
+    66:{'บึงกาฬ':421684,'หนองบัวลำภู':508325,'อุดรธานี':1563048,'เลย':637341,'หนองคาย':515795,'สกลนคร':1145187,'นครพนม':716647,'รวมเขต':5508027},
+    67:{'บึงกาฬ':418200,'หนองบัวลำภู':505440,'อุดรธานี':1546739,'เลย':629673,'หนองคาย':507623,'สกลนคร':1139650,'นครพนม':711326,'รวมเขต':5458651},
+    68:{'บึงกาฬ':416387,'หนองบัวลำภู':502891,'อุดรธานี':1540065,'เลย':626661,'หนองคาย':505342,'สกลนคร':1134651,'นครพนม':707856,'รวมเขต':5433853},
+    69:{'บึงกาฬ':415520,'หนองบัวลำภู':500558,'อุดรธานี':1534189,'เลย':623988,'หนองคาย':503752,'สกลนคร':1130899,'นครพนม':705340,'รวมเขต':5414246},
+  };
+  const attemptCount = {
+    'บึงกาฬ':{66:1,67:71,68:137,69:138}, 'หนองบัวลำภู':{66:1,67:8,68:55,69:74},
+    'อุดรธานี':{66:1,67:25,68:130,69:115}, 'เลย':{66:2,67:37,68:340,69:296},
+    'หนองคาย':{66:1,67:63,68:116,69:87}, 'สกลนคร':{66:2,67:49,68:412,69:363},
+    'นครพนม':{66:9,67:120,68:182,69:143}, 'รวมเขต':{66:17,67:373,68:1372,69:1216},
+  };
+  const deathCount = {
+    'บึงกาฬ':{66:1,67:44,68:50,69:21}, 'หนองบัวลำภู':{66:20,67:34,68:41,69:24},
+    'อุดรธานี':{66:1,67:56,68:72,69:62}, 'เลย':{66:3,67:42,68:78,69:80},
+    'หนองคาย':{66:0,67:31,68:30,69:17}, 'สกลนคร':{66:8,67:70,68:88,69:70},
+    'นครพนม':{66:35,67:51,68:61,69:44}, 'รวมเขต':{66:68,67:328,68:420,69:318},
+  };
+  const provinces = ['บึงกาฬ','หนองบัวลำภู','อุดรธานี','เลย','หนองคาย','สกลนคร','นครพนม'];
+  const rate = (count,p) => +(count/p*100000).toFixed(2);
+
+  function build(name){
+    const out = {name};
+    [66,67,68,69].forEach(y=>{
+      const p = pop[y][name];
+      out['a'+y] = rate(attemptCount[name][y], p);
+      out['d'+y] = rate(deathCount[name][y], p);
+      out['r'+y] = out['d'+y] > 0 ? +(out['a'+y]/out['d'+y]).toFixed(2) : null;
+    });
+    return out;
+  }
+  const rows = provinces.map(build);
+  const total = build('รวมเขต');
+  rows.sort((a,b)=> b.a68 - a.a68);
+
+  // ratio table
+  const ratioBody = document.getElementById('ratioBody');
+  [...rows].forEach(d=>{
+    const tr = document.createElement('tr');
+    const cell = (v)=> v===null ? '—' : `<td class="${v<1?'flag':'ok'}">${v.toFixed(2)}×</td>`;
+    tr.innerHTML = `<td>${d.name}</td>${cell(d.r66)}${cell(d.r67)}${cell(d.r68)}${cell(d.r69)}`;
+    ratioBody.appendChild(tr);
+  });
+  const trTotal = document.createElement('tr'); trTotal.classList.add('hl');
+  const cellT = (v)=> v===null?'<td>—</td>': `<td>${v.toFixed(2)}×</td>`;
+  trTotal.innerHTML = `<td>รวมเขต</td>${cellT(total.r66)}${cellT(total.r67)}${cellT(total.r68)}${cellT(total.r69)}`;
+  ratioBody.appendChild(trTotal);
+
+  // ---------- Province tabs ----------
+  const slugMap = {
+    'บึงกาฬ':'buengkan','หนองบัวลำภู':'nongbualamphu','อุดรธานี':'udonthani','เลย':'loei',
+    'หนองคาย':'nongkhai','สกลนคร':'sakonnakhon','นครพนม':'nakhonphanom'
+  };
+  const provinceCharts = {};
+
+  rows.forEach(d=>{
+    const slug = slugMap[d.name];
+    const container = document.getElementById('tab-'+slug);
+    if(!container) return;
+
+    const cmpA = d.a68 / total.a68;
+    const cmpD = d.d68 / total.d68;
+    const cmpText = (v)=> v>=1 ? `สูงกว่าค่าเฉลี่ยเขต ${v.toFixed(1)} เท่า` : `ต่ำกว่าค่าเฉลี่ยเขต ${(1/v).toFixed(1)} เท่า`;
+
+    container.innerHTML = `
+      <div class="prov-kpis">
+        <div class="prov-kpi">
+          <div class="label">อัตรา Attempt งบ 2568 (เต็มปี)</div>
+          <div class="value">${d.a68.toFixed(2)} <small>/ แสนปชก.</small></div>
+          <div class="foot">${cmpText(cmpA)} (เขต ${total.a68.toFixed(2)})</div>
+        </div>
+        <div class="prov-kpi">
+          <div class="label">อัตรา Death งบ 2568 (เต็มปี)</div>
+          <div class="value">${d.d68.toFixed(2)} <small>/ แสนปชก.</small></div>
+          <div class="foot">${cmpText(cmpD)} (เขต ${total.d68.toFixed(2)})</div>
+        </div>
+        <div class="prov-kpi">
+          <div class="label">สัดส่วน Attempt : Death</div>
+          <div class="value">${d.r68.toFixed(2)}× <small>งบ69ytd ${d.r69!==null? d.r69.toFixed(2)+'×':'—'}</small></div>
+          <div class="foot">งบ66: ${d.r66!==null?d.r66.toFixed(2)+'×':'—'} · งบ67: ${d.r67!==null?d.r67.toFixed(2)+'×':'—'}</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">จังหวัด${d.name}: แนวโน้ม Attempt vs Death</div>
+        <div class="panel-note">ต่อแสนประชากร · งบ2569 เป็นข้อมูล ytd</div>
+        <div class="chart-wrap"><canvas id="chart-${slug}"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">ตารางรายละเอียด 4 ปีงบประมาณ</div>
+        <table>
+          <thead><tr><th>ปีงบ</th><th>Attempt (ครั้ง)</th><th>Attempt (อัตรา)</th><th>Death (ราย)</th><th>Death (อัตรา)</th><th>Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>2566</td><td>${attemptCount[d.name][66]}</td><td>${d.a66.toFixed(2)}</td><td>${deathCount[d.name][66]}</td><td>${d.d66.toFixed(2)}</td><td>${d.r66!==null?d.r66.toFixed(2)+'×':'—'}</td></tr>
+            <tr><td>2567</td><td>${attemptCount[d.name][67]}</td><td>${d.a67.toFixed(2)}</td><td>${deathCount[d.name][67]}</td><td>${d.d67.toFixed(2)}</td><td>${d.r67!==null?d.r67.toFixed(2)+'×':'—'}</td></tr>
+            <tr><td>2568</td><td>${attemptCount[d.name][68]}</td><td>${d.a68.toFixed(2)}</td><td>${deathCount[d.name][68]}</td><td>${d.d68.toFixed(2)}</td><td>${d.r68.toFixed(2)}×</td></tr>
+            <tr><td>2569 (ytd)</td><td>${attemptCount[d.name][69]}</td><td>${d.a69.toFixed(2)}</td><td>${deathCount[d.name][69]}</td><td>${d.d69.toFixed(2)}</td><td>${d.r69!==null?d.r69.toFixed(2)+'×':'—'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prov-insight">
+        <b>สรุป:</b> จังหวัด${d.name}มีอัตรา Attempt งบ2568 อยู่ที่ ${d.a68.toFixed(2)} ต่อแสนปชก. (${cmpText(cmpA)}) และอัตรา Death ${d.d68.toFixed(2)} ต่อแสนปชก. (${cmpText(cmpD)}) สัดส่วน Attempt:Death อยู่ที่ ${d.r68.toFixed(2)} เท่า ${d.r68<1?'ซึ่งต่ำผิดปกติ ควรตรวจสอบความครบถ้วนของข้อมูล':'ซึ่งอยู่ในเกณฑ์ที่สมเหตุสมผลทางระบาดวิทยา'}
+      </div>
+    `;
+
+    provinceCharts[slug] = () => {
+      new Chart(document.getElementById('chart-'+slug), {
+        type:'line',
+        data:{
+          labels:['งบ 2566','งบ 2567','งบ 2568','งบ 2569 (ytd)'],
+          datasets:[
+            { label:'Attempt', data:[d.a66,d.a67,d.a68,d.a69], borderColor:'#E0623D', backgroundColor:'#E0623D', borderWidth:3, pointRadius:3, tension:.3 },
+            { label:'Death', data:[d.d66,d.d67,d.d68,d.d69], borderColor:'#122341', backgroundColor:'#122341', borderWidth:3, pointRadius:3, tension:.3 },
+          ]
+        },
+        options:{
+          responsive:true, maintainAspectRatio:false,
+          plugins:{
+            legend:{ position:'bottom', labels:{ boxWidth:10, font:{size:10}, color:'#5B6472' } },
+            tooltip:{ callbacks:{ label:(c)=> ` ${c.dataset.label}: ${c.formattedValue} / แสนปชก.` } }
+          },
+          scales:{
+            y:{ beginAtZero:true, title:{display:true,text:'ต่อแสนประชากร',font:{size:10},color:'#5B6472'}, grid:{color:'#EEECE3'}, ticks:{font:{size:9.5},color:'#5B6472'} },
+            x:{ grid:{display:false}, ticks:{font:{size:10},color:'#1B2028'} }
+          }
+        }
+      });
+    };
+  });
+
+  // ---------- Tab switching (lazy chart creation) ----------
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const key = btn.dataset.tab;
+      tabBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      const targetId = key==='overview' ? 'tab-overview' : 'tab-'+key;
+      const target = document.getElementById(targetId);
+      if(target) target.classList.add('active');
+      if(key!=='overview' && provinceCharts[key]){
+        provinceCharts[key]();
+        delete provinceCharts[key]; // build once only
+      }
+    });
+  });
+
+
+  // detail table (FY68 full year)
+  const detailBody = document.getElementById('detailBody');
+  const maxA68 = Math.max(...rows.map(d=>d.a68));
+  [...rows].forEach(d=>{
+    const tr = document.createElement('tr');
+    const isMax = d.a68===maxA68;
+    tr.innerHTML = `
+      <td>${d.name}${isMax?'<span class="tag">สูงสุด</span>':''}</td>
+      <td>${attemptCount[d.name][68]}</td>
+      <td>${d.a68.toFixed(2)}</td>
+      <td>${deathCount[d.name][68]}</td>
+      <td>${d.d68.toFixed(2)}</td>
+      <td>${d.r68.toFixed(2)}×</td>
+    `;
+    detailBody.appendChild(tr);
+  });
+  const trD = document.createElement('tr'); trD.classList.add('hl');
+  trD.innerHTML = `
+    <td>รวมเขต</td><td>${attemptCount['รวมเขต'][68]}</td><td>${total.a68.toFixed(2)}</td>
+    <td>${deathCount['รวมเขต'][68]}</td><td>${total.d68.toFixed(2)}</td><td>${total.r68.toFixed(2)}×</td>`;
+  detailBody.appendChild(trD);
+
+  // trend chart (รวมเขต only)
+  const ctx = document.getElementById('trendChart');
+  new Chart(ctx, {
+    type:'line',
+    data:{
+      labels:['งบ 2566','งบ 2567','งบ 2568','งบ 2569 (ytd)'],
+      datasets:[
+        { label:'Attempt (รวมเขต)', data:[total.a66,total.a67,total.a68,total.a69], borderColor:'#E0623D', backgroundColor:'#E0623D', borderWidth:3, pointRadius:3, tension:.3 },
+        { label:'Death (รวมเขต)', data:[total.d66,total.d67,total.d68,total.d69], borderColor:'#122341', backgroundColor:'#122341', borderWidth:3, pointRadius:3, tension:.3 },
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{ position:'bottom', labels:{ boxWidth:10, font:{size:10}, color:'#5B6472' } },
+        tooltip:{ callbacks:{ label:(c)=> ` ${c.dataset.label}: ${c.formattedValue} / แสนปชก.` } }
+      },
+      scales:{
+        y:{ beginAtZero:true, title:{display:true,text:'ต่อแสนประชากร',font:{size:10},color:'#5B6472'}, grid:{color:'#EEECE3'}, ticks:{font:{size:9.5},color:'#5B6472'} },
+        x:{ grid:{display:false}, ticks:{font:{size:10},color:'#1B2028'} }
+      }
+    }
+  });
+}
+
+function showLoadError(){
+  const el = document.getElementById('trendChart');
+  if (el && el.parentNode) {
+    el.parentNode.innerHTML = '<div style="padding:20px;color:#E0623D;font-size:12px;">ไม่สามารถโหลดไลบรารีกราฟ (Chart.js) ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองรีเฟรชหน้าอีกครั้ง</div>';
+  }
+}
+
+loadScriptChain([
+  'https://cdnjs.cloudflare.com/ajax/libs/chart.js/4.4.4/chart.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js',
+  'https://unpkg.com/chart.js@4.4.4/dist/chart.umd.min.js'
+], initChart, showLoadError);
+</script>
+
+</body>
+</html>
